@@ -22,8 +22,30 @@
     // Simple SVG Icon helper (no build tools needed)
     const Icon = ({ name, className = "h-4 w-4" }) => {
       useEffect(() => {
-        if (window.lucide) window.lucide.createIcons();
+        if (name !== "figma" && window.lucide) window.lucide.createIcons();
       });
+
+      if (name === "figma") {
+        return (
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={className}
+            aria-hidden="true"
+          >
+            <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5Z" />
+            <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2Z" />
+            <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0Z" />
+            <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0Z" />
+            <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5Z" />
+          </svg>
+        );
+      }
+
       return <i data-lucide={name} className={className}></i>;
     };
 
@@ -214,8 +236,8 @@
       {
         role: "Website Designer / Team Leader",
         company: "Webethic Solutions",
-        period: "2019 – 2026",
-        current: true,
+        period: "2019 - 2026",
+        current: false,
         bullets: [
           "Build pages and reusable components in React.js and Next.js and manage their styling.",
           "Design interfaces in Figma and convert approved designs into responsive web pages.",
